@@ -1,0 +1,40 @@
+{
+  "name": "gitspider",
+  "version": "1.0.0",
+  "description": "Git Repository Management Client based on Electron",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "lint": "node --check main.js && node --check preload.cjs && node --check git-service.js && node --check renderer/index.js",
+    "test:unit": "node --test tests/git-service.unit.mjs",
+    "test": "playwright test"
+  },
+  "build": {
+    "appId": "com.gitspider.app",
+    "productName": "GitSpider",
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "git-service.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": ["AppImage"]
+    },
+    "win": {
+      "target": ["nsis"]
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "electron": "^30.0.9"
+  }
+}
